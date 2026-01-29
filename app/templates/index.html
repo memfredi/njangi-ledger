@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Njangi Contribution Ledger</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-4">
+            <h1 class="display-4 text-primary">Njangi Contribution Ledger</h1>
+            <p class="lead">Track contributions, manage members, and view reports easily.</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">✅ Backend Status</h5>
+                        <p class="card-text">Flask app is running inside Kubernetes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">📊 Database</h5>
+                        <p class="card-text">PostgreSQL StatefulSet is provisioned with persistent storage.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">🚀 Deployment</h5>
+                        <p class="card-text">Docker + Minikube orchestrated via Kubernetes services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+                <h5 class="card-title">📈 Contributions Overview</h5>
+                <canvas id="contribChart"></canvas>
+            </div>
+        </div>
+
+        <footer class="text-center mt-5 text-muted">
+            &copy; 2026 Njangi Ledger Project
+        </footer>
+    </div>
+
+    <script>
+    const ctx = document.getElementById('contribChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['January', 'February', 'March', 'April'],
+        datasets: [{
+          label: 'Contributions (XAF)',
+          data: [50000, 75000, 60000, 90000],
+          backgroundColor: 'rgba(54, 162, 235, 0.7)'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' },
+          title: { display: true, text: 'Monthly Njangi Contributions' }
+        }
+      }
+    });
+    </script>
+</body>
+</html>
+

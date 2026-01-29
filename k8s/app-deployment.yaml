@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: njangi-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: njangi
+  template:
+    metadata:
+      labels:
+        app: njangi
+    spec:
+      containers:
+      - name: njangi
+        image: njangi-ledger
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
